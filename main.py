@@ -6,6 +6,7 @@ Main application entry point with week selection and validation
 
 from kick_tracker import MissedKickTracker
 from nfl_calendar import NFLCalendar
+from google_drive_uploader import GoogleDriveUploader
 from datetime import datetime
 import argparse
 import sys
@@ -67,6 +68,12 @@ Examples:
         default=True
     )
     
+    parser.add_argument(
+        '--upload-drive',
+        action='store_true',
+        help='Upload CSV files to Google Drive after generation'
+    )
+    
     args = parser.parse_args()
     
     # List available weeks if requested
@@ -123,6 +130,14 @@ Examples:
                 week_info['week_number'],
                 week_info['season_year']
             )
+            
+            # Upload to Google Drive if requested
+            if args.upload_drive:
+                print("\n📤 Uploading to Google Drive...")
+                uploader = GoogleDriveUploader()
+                if uploader.authenticate():
+                    uploader.get_or_create_folder()
+                    uploader.upload_file(csv_file)
             
             # Count kicks needing verification
             low_confidence = [k for k in missed_kicks if k.get('overall_confidence') == 'Low']

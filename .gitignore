@@ -16,6 +16,10 @@ cache/
 # CSV output files (optional - remove this line if you want to track CSV files)
 *.csv
 
+# Google Drive credentials
+credentials.json
+token.pickle
+
 # IDE
 .vscode/
 .idea/
